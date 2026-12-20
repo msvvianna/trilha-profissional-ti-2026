@@ -30,7 +30,7 @@
 
 ## 📊 Visão geral
 
-| # | Trilha | Cursos | Carga (h) | Ritmo diário | Início | Fim |
+| # | Trilha | Cursos | Qtd (aulas) | Ritmo diário | Início | Fim |
 |---|--------|:------:|----------:|:------------:|:------:|:---:|
 | 1 | Inglês | 1 | 365 | 1 aula | 20/12/26 | 20/12/27 |
 | 2 | Linux, Containers e Automação | 3 | 442 | 2 aulas | 20/12/26 | 30/07/27 |
