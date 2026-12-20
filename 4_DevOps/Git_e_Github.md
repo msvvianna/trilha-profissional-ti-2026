@@ -105,7 +105,7 @@ git merge feature-login # Integra alterações
 git branch -d feature-login # Exclui uma branch
 ```
 
-![Imagem 1](img/Git_e_Github/01.png)
+![Imagem 1](../img/Git_e_Github/01.png)
 
 ### Resumo dos principais conceitos
 
@@ -126,7 +126,7 @@ git branch -d feature-login # Exclui uma branch
 
 **Dica para sua carreira DevOps:** dominar Git é fundamental para trabalhar com pipelines CI/CD, GitOps, Kubernetes, OpenShift e versionamento de arquivos de infraestrutura.
 
-## 📅 20/12/2026
+## 📅 21/12/2026
 
 ### Aula 3 – Como instalar o Git na sua máquina
 
