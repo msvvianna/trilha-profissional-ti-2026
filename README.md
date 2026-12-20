@@ -1,6 +1,6 @@
 # 🚀 Trilha de Estudos — DevOps, Cloud, Dados & IA
 
-> Plano de estudos de **19/12/2026 a 17/12/2027**, organizado em trilhas paralelas, com foco em **Platform Engineering, Cloud (AWS), Observabilidade, Dados e Inteligência Artificial**.
+> Plano de estudos de **20/12/2026 a 17/12/2027**, organizado em trilhas paralelas, com foco em **Platform Engineering, Cloud (AWS), Observabilidade, Dados e Inteligência Artificial**.
 
 ![Status](https://img.shields.io/badge/status-em%20andamento-blue)
 ![Início](https://img.shields.io/badge/início-19%2F12%2F2026-green)
@@ -32,16 +32,16 @@
 
 | # | Trilha | Cursos | Carga (h) | Ritmo diário | Início | Fim |
 |---|--------|:------:|----------:|:------------:|:------:|:---:|
-| 1 | Inglês | 1 | 365 | 1h | 19/12/26 | 19/12/27 |
-| 2 | Linux, Containers e Automação | 3 | 442 | 2h | 19/12/26 | 30/07/27 |
-| 3 | Kubernetes, IaC e CI | 4 | 387 | 2h | 19/12/26 | 03/07/27 |
-| 4 | Git, GitOps, Observabilidade e Service Mesh | 12 | 148 | 40 min | 19/12/26 | 30/07/27 |
-| 5 | System Design | 1 | 258 | 2h | 19/12/26 | 27/04/27 |
-| 6 | AWS | 3 | 868 | 3h | 19/12/26 | 05/10/27 |
-| 7 | Dados e Python | 4 | 487 | 2h | 19/12/26 | 22/08/27 |
-| 8 | IA Generativa | 1 | 439 | 2h | 19/12/26 | 26/07/27 |
+| 1 | Inglês | 1 | 365 | 1h | 20/12/26 | 20/12/27 |
+| 2 | Linux, Containers e Automação | 3 | 442 | 2h | 20/12/26 | 30/07/27 |
+| 3 | Kubernetes, IaC e CI | 4 | 387 | 2h | 20/12/26 | 03/07/27 |
+| 4 | Git, GitOps, Observabilidade e Service Mesh | 12 | 148 | 40 min | 20/12/26 | 30/07/27 |
+| 5 | System Design | 1 | 258 | 2h | 20/12/26 | 27/04/27 |
+| 6 | AWS | 3 | 868 | 3h | 20/12/26 | 05/10/27 |
+| 7 | Dados e Python | 4 | 487 | 2h | 20/12/26 | 22/08/27 |
+| 8 | IA Generativa | 1 | 439 | 2h | 20/12/26 | 26/07/27 |
 | 9 | Matemática, Estatística e ML | 9 | 651 | 6h | 22/08/27 | 17/12/27 |
-| | **Total** | **38** | **4045** | | **19/12/26** | **17/12/27** |
+| | **Total** | **38** | **4045** | | **20/12/26** | **17/12/27** |
 
 ---
 
@@ -54,21 +54,21 @@ gantt
     axisFormat %b/%y
 
     section Inglês
-    Curso de Inglês (Claude)           :2026-12-19, 2027-12-19
+    Curso de Inglês (Claude)           :2026-12-20, 2027-12-19
 
     section Linux & Automação
-    Linux (Udemy)                      :2026-12-19, 2027-03-14
+    Linux (Udemy)                      :2026-12-20, 2027-03-14
     Docker / Podman                    :2027-03-15, 2027-05-15
     Ansible                            :2027-05-16, 2027-07-30
 
     section Kubernetes & IaC
-    Kubernetes (Miller)                :2026-12-19, 2027-03-02
+    Kubernetes (Miller)                :2026-12-20, 2027-03-02
     LinuxTips CKA/CKAD/CKS             :2027-03-03, 2027-04-12
     Terraform                          :2027-04-13, 2027-05-23
     Jenkins (Udemy)                    :2027-05-24, 2027-07-03
 
     section Git & Observabilidade
-    Git e GitHub                       :2026-12-19, 2026-12-23
+    Git e GitHub                       :2026-12-20, 2026-12-23
     GitHub Actions                     :2026-12-23, 2027-01-19
     GitOps com ArgoCD                  :2027-01-19, 2027-03-01
     DevOps na AWS                      :2027-03-01, 2027-03-19
@@ -82,21 +82,21 @@ gantt
     Inteligência Artificial            :2027-07-22, 2027-07-30
 
     section System Design
-    System Design                      :2026-12-19, 2027-04-27
+    System Design                      :2026-12-20, 2027-04-27
 
     section AWS
-    AWS na Prática (Udemy)             :2026-12-19, 2027-03-10
+    AWS na Prática (Udemy)             :2026-12-20, 2027-03-10
     AWS SAA – Cantrill                 :2027-03-11, 2027-07-03
     Descomplicando o EKS               :2027-07-03, 2027-10-05
 
     section Dados & Python
-    Algoritmo Academy (DBSCAN/Regressão) :2026-12-19, 2027-04-18
+    Algoritmo Academy (DBSCAN/Regressão) :2026-12-20, 2027-04-18
     SQL e NoSQL                        :2027-04-19, 2027-05-15
     Python para Análise de Dados       :2027-05-16, 2027-06-16
     Python FastAPI                     :2027-06-17, 2027-08-22
 
     section IA Generativa
-    Formação Engenheiro de IA Generativa :2026-12-19, 2027-07-26
+    Formação Engenheiro de IA Generativa :2026-12-20, 2027-07-26
 
     section Matemática & ML
     Cálculo para ML                    :2027-08-22, 2027-09-04
@@ -119,7 +119,7 @@ gantt
 
 | Status | Curso | Carga (h) | Início | Fim |
 |:------:|-------|----------:|:------:|:---:|
-| ⬜ | Curso de Inglês com Claude (conversação) | 365 | 19/12/26 | 19/12/27 |
+| ⬜ | Curso de Inglês com Claude (conversação) | 365 | 20/12/26 | 19/12/27 |
 
 ---
 
@@ -128,7 +128,7 @@ gantt
 
 | Status | Curso | Carga (h) | Início | Fim |
 |:------:|-------|----------:|:------:|:---:|
-| ⬜ | Linux (Udemy) | 171 | 19/12/26 | 14/03/27 |
+| ⬜ | Linux (Udemy) | 171 | 20/12/26 | 14/03/27 |
 | ⬜ | Docker / Podman | 122 | 15/03/27 | 15/05/27 |
 | ⬜ | Ansible | 149 | 16/05/27 | 30/07/27 |
 
@@ -139,7 +139,7 @@ gantt
 
 | Status | Curso | Carga (h) | Início | Fim |
 |:------:|-------|----------:|:------:|:---:|
-| ⬜ | Kubernetes (Miller) | 147 | 19/12/26 | 02/03/27 |
+| ⬜ | Kubernetes (Miller) | 147 | 20/12/26 | 02/03/27 |
 | ⬜ | LinuxTips — CKA / CKAD / CKS | 80 | 03/03/27 | 12/04/27 |
 | ⬜ | Terraform | 80 | 13/04/27 | 23/05/27 |
 | ⬜ | Jenkins (Udemy) | 80 | 24/05/27 | 03/07/27 |
@@ -151,7 +151,7 @@ gantt
 
 | Status | Curso | Carga (h) | Início | Fim |
 |:------:|-------|----------:|:------:|:---:|
-| ⬜ | Git e GitHub | 3 | 19/12/26 | 23/12/26 |
+| ⬜ | Git e GitHub | 3 | 20/12/26 | 23/12/26 |
 | ⬜ | GitHub e GitHub Actions | 18 | 23/12/26 | 19/01/27 |
 | ⬜ | GitOps com ArgoCD (LinuxTips) | 27 | 19/01/27 | 01/03/27 |
 | ⬜ | DevOps na AWS | 12 | 01/03/27 | 19/03/27 |
@@ -171,7 +171,7 @@ gantt
 
 | Status | Curso | Carga (h) | Início | Fim |
 |:------:|-------|----------:|:------:|:---:|
-| ⬜ | System Design | 258 | 19/12/26 | 27/04/27 |
+| ⬜ | System Design | 258 | 20/12/26 | 27/04/27 |
 
 ---
 
@@ -180,7 +180,7 @@ gantt
 
 | Status | Curso | Carga (h) | Início | Fim |
 |:------:|-------|----------:|:------:|:---:|
-| ⬜ | AWS na Prática (Udemy) | 245 | 19/12/26 | 10/03/27 |
+| ⬜ | AWS na Prática (Udemy) | 245 | 20/12/26 | 10/03/27 |
 | ⬜ | AWS Certified Solutions Architect – Associate (Adrian Cantrill) | 341 | 11/03/27 | 03/07/27 |
 | ⬜ | Descomplicando o EKS | 282 | 03/07/27 | 05/10/27 |
 
@@ -191,7 +191,7 @@ gantt
 
 | Status | Curso | Carga (h) | Início | Fim |
 |:------:|-------|----------:|:------:|:---:|
-| ⬜ | Algoritmo Academy — DBSCAN e Regressão | 240 | 19/12/26 | 18/04/27 |
+| ⬜ | Algoritmo Academy — DBSCAN e Regressão | 240 | 20/12/26 | 18/04/27 |
 | ⬜ | SQL e NoSQL | 52 | 19/04/27 | 15/05/27 |
 | ⬜ | Python para Análise de Dados | 63 | 16/05/27 | 16/06/27 |
 | ⬜ | Python FastAPI | 132 | 17/06/27 | 22/08/27 |
@@ -203,7 +203,7 @@ gantt
 
 | Status | Curso | Carga (h) | Início | Fim |
 |:------:|-------|----------:|:------:|:---:|
-| ⬜ | Formação Engenheiro de IA Generativa | 439 | 19/12/26 | 26/07/27 |
+| ⬜ | Formação Engenheiro de IA Generativa | 439 | 20/12/26 | 26/07/27 |
 
 ---
 
