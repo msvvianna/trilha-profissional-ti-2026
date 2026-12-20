@@ -32,15 +32,15 @@
 
 | # | Trilha | Cursos | Carga (h) | Ritmo diário | Início | Fim |
 |---|--------|:------:|----------:|:------------:|:------:|:---:|
-| 1 | Inglês | 1 | 365 | 1h | 20/12/26 | 20/12/27 |
-| 2 | Linux, Containers e Automação | 3 | 442 | 2h | 20/12/26 | 30/07/27 |
-| 3 | Kubernetes, IaC e CI | 4 | 387 | 2h | 20/12/26 | 03/07/27 |
-| 4 | Git, GitOps, Observabilidade e Service Mesh | 12 | 148 | 40 min | 20/12/26 | 30/07/27 |
-| 5 | System Design | 1 | 258 | 2h | 20/12/26 | 27/04/27 |
-| 6 | AWS | 3 | 868 | 3h | 20/12/26 | 05/10/27 |
-| 7 | Dados e Python | 4 | 487 | 2h | 20/12/26 | 22/08/27 |
-| 8 | IA Generativa | 1 | 439 | 2h | 20/12/26 | 26/07/27 |
-| 9 | Matemática, Estatística e ML | 9 | 651 | 6h | 22/08/27 | 17/12/27 |
+| 1 | Inglês | 1 | 365 | 1 aula | 20/12/26 | 20/12/27 |
+| 2 | Linux, Containers e Automação | 3 | 442 | 2 aulas | 20/12/26 | 30/07/27 |
+| 3 | Kubernetes, IaC e CI | 4 | 387 | 2 aulas | 20/12/26 | 03/07/27 |
+| 4 | Git, GitOps, Observabilidade e Service Mesh | 12 | 148 | 3 aulas | 20/12/26 | 30/07/27 |
+| 5 | System Design | 1 | 258 | 2 aulas | 20/12/26 | 27/04/27 |
+| 6 | AWS | 3 | 868 | 3 aulas | 20/12/26 | 05/10/27 |
+| 7 | Dados e Python | 4 | 487 | 2 aulas | 20/12/26 | 22/08/27 |
+| 8 | IA Generativa | 1 | 439 | 2 aulas | 20/12/26 | 26/07/27 |
+| 9 | Matemática, Estatística e ML | 9 | 651 | 6 aulas | 22/08/27 | 17/12/27 |
 | | **Total** | **38** | **4045** | | **20/12/26** | **17/12/27** |
 
 ---
