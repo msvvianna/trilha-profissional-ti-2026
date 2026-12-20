@@ -115,18 +115,18 @@ gantt
 ## 🧭 Trilhas
 
 ### 1. 🇺🇸 Inglês
-**Ritmo:** 1h/dia · **Total:** 365h
+**Ritmo:** 1 aula/dia · **Total:** 365h
 
-| Status | Curso | Carga (h) | Início | Fim |
+| Status | Curso | Qtd (aulas) | Início | Fim |
 |:------:|-------|----------:|:------:|:---:|
 | ⬜ | Curso de Inglês com Claude (conversação) | 365 | 20/12/26 | 19/12/27 |
 
 ---
 
 ### 2. 🐧 Linux, Containers e Automação
-**Ritmo:** 2h/dia · **Total:** 442h
+**Ritmo:** 2 aulas/dia · **Total:** 442 aulas
 
-| Status | Curso | Carga (h) | Início | Fim |
+| Status | Curso | Qtd (aulas) | Início | Fim |
 |:------:|-------|----------:|:------:|:---:|
 | ⬜ | Linux (Udemy) | 171 | 20/12/26 | 14/03/27 |
 | ⬜ | Docker / Podman | 122 | 15/03/27 | 15/05/27 |
@@ -135,9 +135,9 @@ gantt
 ---
 
 ### 3. ☸️ Kubernetes, IaC e CI
-**Ritmo:** 2h/dia · **Total:** 387h
+**Ritmo:** 2 aulas/dia · **Total:** 387 aulas
 
-| Status | Curso | Carga (h) | Início | Fim |
+| Status | Curso | Qtd (aulas) | Início | Fim |
 |:------:|-------|----------:|:------:|:---:|
 | ⬜ | Kubernetes (Miller) | 147 | 20/12/26 | 02/03/27 |
 | ⬜ | LinuxTips — CKA / CKAD / CKS | 80 | 03/03/27 | 12/04/27 |
@@ -147,9 +147,9 @@ gantt
 ---
 
 ### 4. 🔭 Git, GitOps, Observabilidade e Service Mesh
-**Ritmo:** 40 min/dia · **Total:** 148h
+**Ritmo:** 3 aulas/dia · **Total:** 440 aulas
 
-| Status | Curso | Carga (h) | Início | Fim |
+| Status | Curso | Qtd (aulas) | Início | Fim |
 |:------:|-------|----------:|:------:|:---:|
 | ⬜ | Git e GitHub | 3 | 20/12/26 | 23/12/26 |
 | ⬜ | GitHub e GitHub Actions | 18 | 23/12/26 | 19/01/27 |
@@ -162,23 +162,22 @@ gantt
 | ⬜ | Observabilidade com Elastic Stack | 13 | 14/05/27 | 03/06/27 |
 | ⬜ | OpenTelemetry | 7 | 03/06/27 | 13/06/27 |
 | ⬜ | Service Mesh e Istio (LinuxTips) | 26 | 13/06/27 | 22/07/27 |
-| ⬜ | Inteligência Artificial | 5 | 22/07/27 | 30/07/27 |
 
 ---
 
 ### 5. 🏗️ System Design
-**Ritmo:** 2h/dia · **Total:** 258h
+**Ritmo:** 2 aulas/dia · **Total:** 258 aulas
 
-| Status | Curso | Carga (h) | Início | Fim |
+| Status | Curso | Qtd (aulas) | Início | Fim |
 |:------:|-------|----------:|:------:|:---:|
 | ⬜ | System Design | 258 | 20/12/26 | 27/04/27 |
 
 ---
 
 ### 6. ☁️ AWS
-**Ritmo:** 3h/dia · **Total:** 868h
+**Ritmo:** 3 aulas/dia · **Total:** 868 aulas
 
-| Status | Curso | Carga (h) | Início | Fim |
+| Status | Curso | Qtd (aulas) | Início | Fim |
 |:------:|-------|----------:|:------:|:---:|
 | ⬜ | AWS na Prática (Udemy) | 245 | 20/12/26 | 10/03/27 |
 | ⬜ | AWS Certified Solutions Architect – Associate (Adrian Cantrill) | 341 | 11/03/27 | 03/07/27 |
@@ -187,9 +186,9 @@ gantt
 ---
 
 ### 7. 🐍 Dados e Python
-**Ritmo:** 2h/dia · **Total:** 487h
+**Ritmo:** 2 aulas/dia · **Total:** 487 aulas
 
-| Status | Curso | Carga (h) | Início | Fim |
+| Status | Curso | Qtd (aulas) | Início | Fim |
 |:------:|-------|----------:|:------:|:---:|
 | ⬜ | Algoritmo Academy — DBSCAN e Regressão | 240 | 20/12/26 | 18/04/27 |
 | ⬜ | SQL e NoSQL | 52 | 19/04/27 | 15/05/27 |
@@ -199,9 +198,9 @@ gantt
 ---
 
 ### 8. 🤖 IA Generativa
-**Ritmo:** 2h/dia · **Total:** 439h
+**Ritmo:** 2 aulas/dia · **Total:** 439 aulas
 
-| Status | Curso | Carga (h) | Início | Fim |
+| Status | Curso | Qtd (aulas) | Início | Fim |
 |:------:|-------|----------:|:------:|:---:|
 | ⬜ | Formação Engenheiro de IA Generativa | 439 | 20/12/26 | 26/07/27 |
 
@@ -210,7 +209,7 @@ gantt
 ### 9. 📐 Matemática, Estatística e Machine Learning
 **Ritmo:** 6h/dia · **Total:** 651h
 
-| Status | Curso | Carga (h) | Início | Fim |
+| Status | Curso | Qtd (aulas) | Início | Fim |
 |:------:|-------|----------:|:------:|:---:|
 | ⬜ | Cálculo Diferencial e Integral para ML — Modelagem Matemática com Python | 77 | 22/08/27 | 04/09/27 |
 | ⬜ | Álgebra Linear com Python para ML e Modelagem | 54 | 05/09/27 | 14/09/27 |
