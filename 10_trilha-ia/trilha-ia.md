@@ -1,6 +1,6 @@
 # Trilha IA — AI Platform Engineer
 
-Diário de estudos da trilha **Fase 1: AI Platform Engineer** (17/12/2026 → 09/06/2027) e **Fase 2: AI Engineer + FDE** (10/06/2027 → 22/12/2027).
+Diário de estudos da trilha **Fase 1: AI Platform Engineer** (21/12/2026 → 09/06/2027) e **Fase 2: AI Engineer + FDE** (10/06/2027 → 22/12/2027).
 
 Ritmo: 2h por dia, 7 dias por semana · Inglês: 30 min por dia.
 
