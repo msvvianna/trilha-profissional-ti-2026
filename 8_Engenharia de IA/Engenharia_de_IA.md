@@ -1,6 +1,6 @@
 # Formação Engenharia de IA
 
-## 📅 20/12/2026
+## 📅 21/12/2026
 
 ### Aula 1 – Introdução ao Curso
 
