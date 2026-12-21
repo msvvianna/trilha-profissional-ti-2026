@@ -1,6 +1,6 @@
 # AWS na Pratica
 
-## 📅 20/12/2026
+## 📅 21/12/2026
 
 ### Aula 1 – Abertura do treinamento
 
