@@ -126,7 +126,7 @@ git branch -d feature-login # Exclui uma branch
 
 **Dica para sua carreira DevOps:** dominar Git é fundamental para trabalhar com pipelines CI/CD, GitOps, Kubernetes, OpenShift e versionamento de arquivos de infraestrutura.
 
-## 📅 21/12/2026
+## 📅 2/12/2026
 
 ### Aula 3 – Como instalar o Git na sua máquina
 
