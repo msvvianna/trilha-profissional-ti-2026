@@ -1,6 +1,6 @@
 # Linux
 
-## 📅 20/12/2026
+## 📅 21/12/2026
 
 ### Aula 1 – Introdução sobre o curso
 
@@ -24,3 +24,50 @@ Sua função é fornecer um ambiente completo e pronto para utilização, facili
 **Exemplos de distribuições:** Red Hat Enterprise Linux (RHEL), Rocky Linux, Ubuntu, Debian e Fedora.
 
 ![Imagem 3](../img/Linux/03.png)
+
+## 📅 22/12/2026
+
+### Aula 3 – CentOS 7
+
+### Aula 4 – Aviso
+
+#### Avisos – CentOS 7
+
+**CentOS descontinuado**
+
+O CentOS foi descontinuado, mas ainda é amplamente utilizado nas empresas e vai continuar funcionando por um bom tempo. Você pode seguir utilizando o CentOS ao longo do treinamento sem maiores problemas, é um conhecimento geral que pode ser aplicado em praticamente qualquer distribuição Linux.
+
+**Rocky Linux**
+
+Caso você queira utilizar um sistema mais recente, é recomendado qualquer outro Red Hat-like, como por exemplo o Rocky Linux:
+
+- [Download Rocky Linux](https://rockylinux.org/download)
+
+**Download do CentOS 7**
+
+Alguns repositórios foram descontinuados para baixar as ISOs do CentOS 7. A recomendação é o FTP da Unicamp, que segue funcionando sem maiores problemas.
+
+- Download CentOS 7 – FTP da Unicamp
+
+#### ERRO: `Could not resolve host: mirrorlist.centos.org`
+
+Ao rodar qualquer interação com o `yum`, você pode encontrar o erro abaixo:
+
+```console
+[root@localhost yum.repos.d]# yum update
+Loaded plugins: fastestmirror
+Loading mirror speeds from cached hostfile
+Could not retrieve mirrorlist http://mirrorlist.centos.org/?release=7&arch=x86_64&repo=os&infra=stock error was
+14: curl#6 - "Could not resolve host: mirrorlist.centos.org; Unknown error"
+
+One of the configured repositories failed (Unknown), and yum doesn't have enough cached data to continue. At this point the only safe thing yum can do is fail. There are a few ways to work "fix" this:
+```
+
+Isso ocorre em uma instalação limpa do CentOS 7, e a razão é que essa URL de mirrors foi descontinuada, mas você pode usar URLs alternativas. Copie e cole os comandos abaixo em um terminal com usuário root:
+
+```bash
+sed -i 's/mirror.centos.org/vault.centos.org/g' /etc/yum.repos.d/*
+sed -i 's/^#.*baseurl=http/baseurl=http/g' /etc/yum.repos.d/*
+sed -i 's/^mirrorlist=http/#mirrorlist=http/g' /etc/yum.repos.d/*.repo
+```
+
