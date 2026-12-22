@@ -126,11 +126,55 @@ git branch -d feature-login # Exclui uma branch
 
 **Dica para sua carreira DevOps:** dominar Git é fundamental para trabalhar com pipelines CI/CD, GitOps, Kubernetes, OpenShift e versionamento de arquivos de infraestrutura.
 
-## 📅 2/12/2026
+## 📅 22/12/2026
 
 ### Aula 3 – Como instalar o Git na sua máquina
 
+**Windows:** 
+```bash
+winget install --id Git.Git -e --source winget
+```
+
+**Linux:** 
+```bash
+sudo dnf install git -y
+```
 ### Aula 4 – Configuração Inicial e Primeiro Repositório Git
+Configuração inicial:
+
+```bash
+git config --list # Listar configurações
+git config --global user.name "Marcos Santana Viana" # Configurar o usuario
+git config --global user.email "msvvianna@gmail.com" # Configurar o e-mail
+git config --global core.editor code # Escolher o editor
+git config --global init.defaultBranch main # Definir a Branch default
+git config --list
+```
+Escopo de configuração:
+
+**Global:** Somente para o usuario que configurou
+```bash
+cat ~/.gitconfig
+```
+
+**Escopo de Sistema:** Configuração para todos os usuários
+```bash
+sudo git config --system core.editor vim
+```
+
+**Escopo de projeto:** Configuração para um projeto especifico
+
+**Hierarquia:** Escopo de projeto > Escopo de Usuario > Escopo de sistema
+
+**Primeiro repositório:**
+```bash
+mkdir -p /aula/repositorio
+git init
+cd .git
+ls
+```
+
+## 📅 22/12/2026
 
 ### Aula 5 – Gerenciamento de Arquivos
 
