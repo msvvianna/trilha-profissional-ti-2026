@@ -63,6 +63,14 @@ Could not retrieve mirrorlist http://mirrorlist.centos.org/?release=7&arch=x86_6
 One of the configured repositories failed (Unknown), and yum doesn't have enough cached data to continue. At this point the only safe thing yum can do is fail. There are a few ways to work "fix" this:
 ```
 
+## 📅 23/12/2026
+
+### Aula 5 – Instalação do CentOS 7
+
+- https://vault.centos.org/7.9.2009/isos/x86_64/
+
+### Aula 6 – Instalação CentOS 7 - ATUALIZADO
+
 Isso ocorre em uma instalação limpa do CentOS 7, e a razão é que essa URL de mirrors foi descontinuada, mas você pode usar URLs alternativas. Copie e cole os comandos abaixo em um terminal com usuário root:
 
 ```bash
@@ -71,13 +79,9 @@ sed -i 's/^#.*baseurl=http/baseurl=http/g' /etc/yum.repos.d/*
 sed -i 's/^mirrorlist=http/#mirrorlist=http/g' /etc/yum.repos.d/*.repo
 ```
 
-## 📅 23/12/2026
+## 📅 /12/2026
 
-### Aula 5 – Instalação do CentOS 7
-
-- https://vault.centos.org/7.9.2009/isos/x86_64/
-
-### Aula 6 – Instalação do Rocky Linux
+### Aula 7 – Instalação do Rocky Linux
 
 - https://rockylinux.org/pt-BR/download
 
