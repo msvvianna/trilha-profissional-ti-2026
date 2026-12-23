@@ -71,3 +71,13 @@ sed -i 's/^#.*baseurl=http/baseurl=http/g' /etc/yum.repos.d/*
 sed -i 's/^mirrorlist=http/#mirrorlist=http/g' /etc/yum.repos.d/*.repo
 ```
 
+## 📅 23/12/2026
+
+### Aula 5 – Instalação do CentOS 7
+
+- https://vault.centos.org/7.9.2009/isos/x86_64/
+
+### Aula 6 – Instalação do Rocky Linux
+
+- https://rockylinux.org/pt-BR/download
+
