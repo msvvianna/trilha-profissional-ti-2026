@@ -42,7 +42,7 @@ Com Kubernetes, é possível configurar três réplicas da aplicação. Se um Po
 
 ## 📅 22/12/2026
 
-![Componentes de um cluster Kubernetes](img/Kubernetes/01.png)
+![Componentes de um cluster Kubernetes](../img/Kubernetes/01.png)
 
 *Componentes de um cluster Kubernetes. Fonte: [documentação oficial do Kubernetes](https://kubernetes.io/docs/concepts/overview/components/).*
 
