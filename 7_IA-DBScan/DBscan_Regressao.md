@@ -4,7 +4,7 @@
 
 ### Aula 1 – Introdução ao curso
 
-### Aula 2 – Python Básico: aula 01 – Ambientes
+### Aula 2 – Python Básico: Ambientes
 
 - install vscode
 - install pyenv
@@ -28,3 +28,29 @@ pip install pandas
 ~/trilha-profissional-ti-2026/7_IA DBscan Regressão/curso-python main* > python3 teste.py
 Hello World!
 ```
+
+## 📅 22/12/2026
+
+### Aula 3 – Python Básico: Jupyter Notebook
+
+**Instalação: **
+
+```bash
+pip install notebook ipykernel scikit-learn pandas numpy matplotlib # Instalar libs
+jupyter notebook # Para abrir no browser
+
+```
+**Basico:**
+- Web ou Local
+- Celulas
+- Markdown
+- code
+
+### Aula 4 – Python Básico: Rodando o codigo
+
+```bash
+source venv/bin/activate
+echo 'print("Hello World!!!")' > main.py
+python main.py
+```
+
