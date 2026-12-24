@@ -1,0 +1,47 @@
+# Usa KVM/libvirt sem precisar passar --provider=libvirt
+ENV['VAGRANT_DEFAULT_PROVIDER'] ||= 'libvirt'
+
+Vagrant.configure("2") do |config|
+    # ubuntu/jammy64 só existe para VirtualBox; esta é a 22.04 com suporte a libvirt
+    config.vm.box = "generic/ubuntu2204"
+
+    # No libvirt o /vagrant usaria NFS (pede sudo e portas liberadas no firewall).
+    # Se precisar da pasta, troque por: config.vm.synced_folder ".", "/vagrant", type: "rsync"
+    config.vm.synced_folder ".", "/vagrant", disabled: true
+    config.vm.provider "libvirt" do |lv|
+      lv.storage_pool_name = "images"
+      lv.video_type = "virtio"
+      lv.machine_type = "q35"
+    end
+    config.ssh.insert_key = false
+    config.ssh.private_key_path = ['~/.vagrant.d/insecure_private_key', '~/.ssh/id_rsa']
+    config.vm.provision "file", source: "~/.ssh/id_rsa.pub", destination: "~/.ssh/authorized_keys"
+
+    (1..1).each do |i|
+        config.vm.define "master-#{i}" do |master|
+            master.vm.hostname = "master-#{i}"
+            master.vm.network "private_network", ip: "172.89.0.1#{i}"
+
+            master.vm.provider "libvirt" do |lv|
+              lv.driver = "kvm"
+              lv.cpu_mode = "host-passthrough"
+              lv.cpus = 2
+              lv.memory = 2048
+            end
+        end
+    end
+
+    (1..2).each do |i|
+        config.vm.define "worker-#{i}" do |worker|
+            worker.vm.hostname = "worker-#{i}"
+            worker.vm.network "private_network", ip: "172.89.0.2#{i}"
+
+            worker.vm.provider "libvirt" do |lv|
+              lv.driver = "kvm"
+              lv.cpu_mode = "host-passthrough"
+              lv.cpus = 1
+              lv.memory = 2048
+            end
+        end
+    end
+end

@@ -10,7 +10,8 @@ Ritmo: 2h por dia, 7 dias por semana · Inglês: 30 min por dia.
 |---|---|---|---|
 | 01 | 21/12/2026 | Ambiente Python, Git, primeiro script e lab com 3 VMs (KVM + cloud-init) | ✅ |
 | 02 | 22/12/2026 | Listas, dicionários, laços e subprocess · preparação dos nós e verificador de pré-requisitos | ✅ |
-| 03 | — | Funções e try/except · kubeadm init, Calico e join dos workers | ⏳ |
+| 03 | 23/12/2026 | Revisão do check_prep.py e código de saída · cluster kubeadm v1.37 + Calico (1 CP + 2 workers) | ✅ |
+| 04 | — | Funções em Python · Pods, Deployments, YAML, escala e rollback | ⏳ |
 
 ---
 
@@ -474,6 +475,211 @@ Total de verificações:        24
 - O bloco de `ssh` aparece duas vezes: no Dia 3 ele vira uma **função** reutilizável (`executar_remoto(no, comando)`).
 - `subprocess.run(..., timeout=10)` lança `TimeoutExpired` se o nó não responder; hoje isso derruba o script. No Dia 3 tratamos com `try/except`.
 
-### Próximo: Dia 03
-- **Python:** funções com parâmetros e retorno, `try/except` — refatorar o verificador.
-- **Kubernetes:** instalar kubeadm, kubelet e kubectl, `kubeadm init` no cp1, rede com Calico e join de w1 e w2. Cluster no ar.
+---
+
+## Dia 03 — 23/12/2026
+
+### Parte 1: Revisão do `check_prep.py` (Python mais devagar)
+
+Ajuste de ritmo: o Python do Dia 2 avançou rápido demais. A partir daqui, um conceito por dia, com revisão do código anterior no início de cada aula.
+
+**Leitura bloco por bloco**
+
+| Bloco | O que faz |
+|---|---|
+| `import subprocess, sys` / `from pathlib import Path` | Traz bibliotecas prontas: rodar comandos Linux, mexer no próprio Python, trabalhar com caminhos |
+| `sys.path.insert(0, str(Path(__file__).resolve().parent.parent))` | `__file__` = este arquivo → `.resolve()` = caminho completo → `.parent.parent` = sobe duas pastas → o Python passa a procurar módulos ali |
+| `from check_nodes import nodes` | Importa o dicionário de nós do outro arquivo |
+| `checks = {...}` | Dicionário: nome do teste → comando Bash. `\"` é uma aspa dentro da string |
+| `for nome...` + `for descricao...` | Laço aninhado: cada nó × cada check (3 × 8 = 24 execuções) |
+| `sum(1 for s in itens.values() if s == "OK")` | Versão compacta de um contador com `for` + `if` + `ok = ok + 1` |
+
+**Conceito-chave: código de saída**
+
+Comandos como `grep -q`, `test` e `systemctl is-active --quiet` não imprimem nada. O resultado vem pelo **código de saída**: `0` = sucesso, diferente de `0` = falha. No Bash é o `$?`; no Python, `resultado.returncode`.
+
+**Verificação de entendimento**
+
+| Pergunta | Resposta |
+|---|---|
+| Com 4 nós, quantas execuções? | 32 (4 nós × 8 checks) |
+| containerd parado no w1? | `[FALHA] containerd ativo` no bloco do w1; resumo `w1 | OK: 7 | FALHA: 1`; total 23 OK / 1 FALHA |
+| Como o script sabe o resultado do `grep -q`? | Pelo código de saída: 0 achou, 1 não achou |
+
+### Parte 2: Cluster Kubernetes com kubeadm
+
+**Decisões do lab**
+
+| Item | Escolha | Motivo |
+|---|---|---|
+| Versão | v1.37 | A v1.38 saiu em 16/12/2026; instalar a 1.37 permite treinar o **upgrade** com kubeadm (tema da CKA) |
+| Rede de pods | `10.244.0.0/16` | O padrão do Calico (`192.168.0.0/16`) conflita com a rede do libvirt (`192.168.122.0/24`) |
+| CNI | Calico | Suporta NetworkPolicy (cobrada na CKA) |
+
+#### Passo 1: Instalar kubelet, kubeadm e kubectl nos 3 nós
+
+**Script `lab/install-k8s.sh`**
+```bash
+#!/bin/bash
+set -euo pipefail
+
+cat > /etc/yum.repos.d/kubernetes.repo <<EOF
+[kubernetes]
+name=Kubernetes
+baseurl=https://pkgs.k8s.io/core:/stable:/v1.37/rpm/
+enabled=1
+gpgcheck=1
+gpgkey=https://pkgs.k8s.io/core:/stable:/v1.37/rpm/repodata/repomd.xml.key
+exclude=kubelet kubeadm kubectl cri-tools kubernetes-cni
+EOF
+
+dnf install -y kubelet kubeadm kubectl --disableexcludes=kubernetes
+systemctl enable --now kubelet
+echo "== $(hostname): $(kubeadm version -o short) =="
+```
+
+| Comando / linha | O que faz |
+|---|---|
+| `cat > /etc/yum.repos.d/kubernetes.repo` | Cria o repositório oficial do Kubernetes travado na versão 1.37 |
+| `gpgcheck=1` + `gpgkey=` | Valida a assinatura dos pacotes |
+| `exclude=kubelet kubeadm ...` | Impede que um `dnf update` atualize o Kubernetes sem querer (upgrade é sempre planejado) |
+| `dnf install ... --disableexcludes=kubernetes` | Ignora o `exclude` só nesta instalação |
+| `systemctl enable --now kubelet` | Liga o kubelet e ativa no boot. Ele fica reiniciando em loop até o `kubeadm init` — **é normal** |
+| `kubeadm version -o short` | Mostra a versão instalada |
+
+**Execução nos 3 nós**
+```bash
+for h in cp1 w1 w2; do ssh marcos@$h 'sudo bash -s' < lab/install-k8s.sh; done
+```
+
+#### Passo 2: Inicializar o control plane (só no cp1)
+
+```bash
+ssh marcos@cp1
+sudo kubeadm init --pod-network-cidr=10.244.0.0/16
+```
+
+| Comando | O que faz |
+|---|---|
+| `kubeadm init` | Gera certificados, sobe etcd, kube-apiserver, scheduler e controller-manager como **static pods** e cria o token de entrada dos workers |
+| `--pod-network-cidr=10.244.0.0/16` | Define a faixa de IPs dos pods |
+
+Ao final, o comando imprime um `kubeadm join ...` — guardar para o passo 4.
+
+**Configurar o kubectl**
+```bash
+mkdir -p ~/.kube
+sudo cp /etc/kubernetes/admin.conf ~/.kube/config
+sudo chown $(id -u):$(id -g) ~/.kube/config
+kubectl get nodes
+```
+
+| Comando | O que faz |
+|---|---|
+| `mkdir -p ~/.kube` | Cria a pasta de configuração do kubectl |
+| `cp /etc/kubernetes/admin.conf ~/.kube/config` | Copia o kubeconfig de administrador (endereço do API server + certificado) |
+| `chown $(id -u):$(id -g)` | Passa o arquivo para o seu usuário, para usar kubectl sem sudo |
+| `kubectl get nodes` | Lista os nós; o cp1 aparece `NotReady` porque ainda falta a rede |
+
+```
+NAME   STATUS     ROLES           AGE   VERSION
+cp1    NotReady   control-plane   55s   v1.37.4
+```
+
+**Onde ficam os componentes do control plane**
+```bash
+ls /etc/kubernetes/manifests
+```
+Static pods: o kubelet lê esses YAML e sobe os componentes diretamente, sem depender do API server.
+
+#### Passo 3: Instalar a rede (Calico)
+
+```bash
+kubectl apply -f https://docs.tigera.io/calico/latest/manifests/calico.yaml
+kubectl get pods -n kube-system -w
+kubectl get nodes
+```
+
+| Comando | O que faz |
+|---|---|
+| `kubectl apply -f <url>` | Cria no cluster todos os objetos do manifesto do Calico (DaemonSet, CRDs, RBAC...) |
+| `kubectl get pods -n kube-system -w` | Acompanha (`-w` = watch) os pods do sistema até ficarem `Running`; sair com Ctrl+C |
+| `kubectl get nodes` | Com o CNI no ar, o cp1 passa a `Ready` |
+
+O Calico detecta sozinho a faixa `10.244.0.0/16` configurada no `kubeadm init`.
+
+#### Passo 4: Juntar os workers
+
+```bash
+# no PC (o comando join vem do final do kubeadm init)
+for h in w1 w2; do ssh marcos@$h "sudo kubeadm join ..."; done
+
+# se perder o comando, gerar outro no cp1:
+kubeadm token create --print-join-command
+```
+
+| Comando | O que faz |
+|---|---|
+| `kubeadm join <ip>:6443 --token ... --discovery-token-ca-cert-hash ...` | Registra o nó no cluster; o hash garante que o worker fala com o control plane certo |
+| `kubeadm token create --print-join-command` | Gera um token novo (o original expira em 24h) e imprime o join completo |
+
+#### Passo 5: Validar o cluster
+
+```bash
+kubectl get nodes -o wide
+kubectl create deployment web --image=nginx --replicas=3
+kubectl get pods -o wide
+```
+
+| Comando | O que faz |
+|---|---|
+| `kubectl get nodes -o wide` | Lista os nós com IP, SO, kernel e runtime |
+| `kubectl create deployment web --image=nginx --replicas=3` | Cria um Deployment com 3 réplicas do nginx |
+| `kubectl get pods -o wide` | Mostra em qual nó e com qual IP cada pod está |
+
+```
+NAME   STATUS   ROLES           AGE     VERSION   INTERNAL-IP       OS-IMAGE                            CONTAINER-RUNTIME
+cp1    Ready    control-plane   7m34s   v1.37.4   192.168.122.211   AlmaLinux 9.9 (Chartreuse Bobcat)   containerd://2.4.3
+w1     Ready    <none>          78s     v1.37.4   192.168.122.2     AlmaLinux 9.9 (Chartreuse Bobcat)   containerd://2.4.3
+w2     Ready    <none>          77s     v1.37.4   192.168.122.164   AlmaLinux 9.9 (Chartreuse Bobcat)   containerd://2.4.3
+```
+
+**Por que os 3 pods foram todos para o w1?** O Deployment foi criado quando o w2 ainda não estava Ready. O scheduler decide o nó **só quando o pod nasce** e não redistribui pods já rodando.
+
+```bash
+kubectl rollout restart deployment web
+kubectl get pods -o wide
+kubectl get rs
+```
+
+| Comando | O que faz |
+|---|---|
+| `kubectl rollout restart deployment web` | Recria os pods aos poucos (rolling update); o scheduler agora distribui entre w1 e w2 |
+| `kubectl get rs` | Lista os ReplicaSets: cada versão do Deployment ganha um novo (base do rollback) |
+
+```
+NAME                   READY   STATUS      IP              NODE
+web-5fc9f4bf66-mn6ts   0/1     Completed   10.244.190.66   w1
+web-664bcc94-65v7l     1/1     Running     10.244.190.68   w1
+web-664bcc94-9lzzs     1/1     Running     10.244.80.193   w2
+web-664bcc94-hkzb5     1/1     Running     10.244.80.194   w2
+```
+
+**O que essa saída mostra**
+- **Rolling update:** o pod antigo sai como `Completed` enquanto os novos já estão `Running` — sem derrubar a aplicação.
+- **Novo hash no nome** (`5fc9f4bf66` → `664bcc94`): um ReplicaSet novo para a nova versão.
+- **IPs por nó:** o Calico reserva um bloco por nó (`10.244.190.x` no w1, `10.244.80.x` no w2).
+- `error: deployments.apps "web" already exists` = tentar criar um objeto com nome repetido; inofensivo.
+
+**Bônus: papel dos workers**
+```bash
+kubectl label node w1 w2 node-role.kubernetes.io/worker=
+kubectl get nodes
+```
+Adiciona o label de papel; a coluna ROLES passa a mostrar `worker` em vez de `<none>`.
+
+**Dica de terminal:** colar `ssh host` + outro comando em duas linhas faz a segunda se perder. Para rodar remoto numa linha só: `ssh marcos@cp1 "comando"`.
+
+### Próximo: Dia 04
+- **Python:** funções (devagar, com exercícios curtos).
+- **Kubernetes:** Pods e Deployments a fundo, YAML, `kubectl` imperativo com `--dry-run=client -o yaml`, escala e rollback.

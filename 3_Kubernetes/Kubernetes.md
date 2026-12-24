@@ -145,3 +145,105 @@ O Data Plane é formado pelos **Nodes** (worker nodes), as máquinas físicas ou
 
 **Para memorizar:** o Control Plane **decide** (API Server recebe, etcd guarda, Scheduler posiciona, Controller Manager corrige) e o Data Plane **executa** (kubelet roda os Pods, kube-proxy cuida da rede).
 
+## 📅 23/12/2026
+
+### Aula 5 - kind: Criação de um cluster de testes local
+
+**Kind config.yaml:**
+
+**For AMD64 / x86_64**
+```bash
+[ $(uname -m) = x86_64 ] && curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.33.0/kind-linux-amd64
+chmod +x ./kind
+sudo mv ./kind /usr/local/bin/kind
+```
+
+```bash
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+- role: control-plane
+  kubeadmConfigPatches:
+  - |
+    kind: InitConfiguration
+    nodeRegistration:
+      kubeletExtraArgs:
+        node-labels: "ingress-ready=true"
+  extraPortMappings:
+  - containerPort: 80
+    hostPort: 80
+    listenAddress: "0.0.0.0"
+    protocol: TCP
+  - containerPort: 443
+    hostPort: 443
+    listenAddress: "0.0.0.0"
+    protocol: TCP
+  - containerPort: 8080
+    hostPort: 8080
+    listenAddress: "0.0.0.0"
+    protocol: TCP
+- role: worker
+- role: worker
+```
+```bash
+ ❯ kind version
+kind v0.33.0 go1.26.7 linux/amd64
+
+~ ❯ kind create cluster --config config.yaml --name lab-devops --kubeconfig config
+
+~ ❯ podman ps -a    
+CONTAINER ID  IMAGE                                                                                           COMMAND     CREATED         STATUS         PORTS                                                                                        NAMES
+3b03c0a1375f  docker.io/kindest/node@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5              55 seconds ago  Up 55 seconds  0.0.0.0:80->80/tcp, 0.0.0.0:443->443/tcp, 0.0.0.0:8080->8080/tcp, 127.0.0.1:46749->6443/tcp  lab-devops-control-plane
+3c80f0fb1781  docker.io/kindest/node@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5              55 seconds ago  Up 55 seconds                                                                                               lab-devops-worker2
+d14a8f53f316  docker.io/kindest/node@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5              55 seconds ago  Up 55 seconds                                                                                               lab-devops-worker
+
+```
+### Aula 6 - kubeadm: Provisionando VMs com Vagrant
+
+**Vagrantfile:**
+
+```bash
+# Usa KVM/libvirt sem precisar passar --provider=libvirt
+ENV['VAGRANT_DEFAULT_PROVIDER'] ||= 'libvirt'
+
+Vagrant.configure("2") do |config|
+    # ubuntu/jammy64 só existe para VirtualBox; esta é a 22.04 com suporte a libvirt
+    config.vm.box = "generic/ubuntu2204"
+
+    # No libvirt o /vagrant usaria NFS (pede sudo e portas liberadas no firewall).
+    # Se precisar da pasta, troque por: config.vm.synced_folder ".", "/vagrant", type: "rsync"
+    config.vm.synced_folder ".", "/vagrant", disabled: true
+
+    config.ssh.insert_key = false
+    config.ssh.private_key_path = ['~/.vagrant.d/insecure_private_key', '~/.ssh/id_rsa']
+    config.vm.provision "file", source: "~/.ssh/id_rsa.pub", destination: "~/.ssh/authorized_keys"
+
+    (1..1).each do |i|
+        config.vm.define "master-#{i}" do |master|
+            master.vm.hostname = "master-#{i}"
+            master.vm.network "private_network", ip: "172.89.0.1#{i}"
+
+            master.vm.provider "libvirt" do |lv|
+              lv.driver = "kvm"
+              lv.cpu_mode = "host-passthrough"
+              lv.cpus = 2
+              lv.memory = 2048
+            end
+        end
+    end
+
+    (1..2).each do |i|
+        config.vm.define "worker-#{i}" do |worker|
+            worker.vm.hostname = "worker-#{i}"
+            worker.vm.network "private_network", ip: "172.89.0.2#{i}"
+
+            worker.vm.provider "libvirt" do |lv|
+              lv.driver = "kvm"
+              lv.cpu_mode = "host-passthrough"
+              lv.cpus = 1
+              lv.memory = 2048
+            end
+        end
+    end
+end
+```

@@ -174,8 +174,133 @@ cd .git
 ls
 ```
 
-## 📅 22/12/2026
+## 📅 23/12/2026
 
 ### Aula 5 – Gerenciamento de Arquivos
 
+```bash
+cd /aula/repositorio
+touch arquivo.txt
+git status
+git add .
+git commit -m "Adicionado arquivo txt"
+```
+
 ### Aula 6 – Gerenciamento de Commits
+
+```bash
+# Criar e acessar diretorio
+~ ❯ mkdir -p aula/repositorio
+
+~ ❯ cd aula/repositorio 
+
+# Iniciar o git
+~/aula/repositorio ❯ git init  
+Initialized empty Git repository in /home/marcos/aula/repositorio/.git/
+
+# Criar arquivo
+~/aula/repositorio main ❯ touch arquivo.txt
+
+# Adicionar arquivo
+~/aula/repositorio main* ❯ git add .
+
+# Commitar 
+~/aula/repositorio main* ❯ git commit -m "Criado arquivo.txt"            
+[main (root-commit) fb4b20f] Criado arquivo.txt
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 arquivo.txt
+
+# Verificar status
+~/aula/repositorio main ❯ git status                        
+On branch main
+nothing to commit, working tree clean
+
+~/aula/repositorio main* ❯ echo "Oi teste" >> arquivo.txt 
+
+~/aula/repositorio main* ❯ ls     
+arquivo.txt
+
+~/aula/repositorio main* ❯ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   arquivo.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+~/aula/repositorio main* ❯ git add . 
+
+~/aula/repositorio main* ❯ git commit -m "Nova alteração no arquivo.txt"
+[main ece8f4e] Nova alteração no arquivo.txt
+ 1 file changed, 2 insertions(+)
+
+# adicionar ja comitando
+~/aula/repositorio main ❯ echo "Oi teste 2" >> arquivo.txt
+
+~/aula/repositorio main* ❯ git commit -a -m "Nova alteração no arquivo.txt"
+[main 5f66d9f] Nova alteração no arquivo.txt
+ 1 file changed, 1 insertion(+)
+
+# Verificar log
+~/aula/repositorio main* ❯ git log
+commit 5f66d9f4ec467645bf4eaf8dcd149ca5e0e8875b (HEAD -> main)
+Author: Marcos Santana Viana <msvvianna@gmail.com>
+Date:   Wed Dec 23 21:24:32 2026 -0300
+
+    Nova alteração no arquivo.txt
+
+commit ece8f4e4ad7dcce18c8075e197f7090f19b14703
+Author: Marcos Santana Viana <msvvianna@gmail.com>
+Date:   Wed Dec 23 21:22:39 2026 -0300
+
+    Nova alteração no arquivo.txt
+
+commit fb4b20f7d1b339f3820f4f22483b3b8a4993d397
+Author: Marcos Santana Viana <msvvianna@gmail.com>
+Date:   Wed Dec 23 21:19:30 2026 -0300
+
+    Criado arquivo.txt
+
+# Pegar o log de um determinado arquivo
+~/aula/repositorio main* ❯ git log -p arquivo.txt
+commit 5f66d9f4ec467645bf4eaf8dcd149ca5e0e8875b (HEAD -> main)
+Author: Marcos Santana Viana <msvvianna@gmail.com>
+Date:   Wed Dec 23 21:24:32 2026 -0300
+
+    Nova alteração no arquivo.txt
+
+diff --git a/arquivo.txt b/arquivo.txt
+index 1180a94..767abf9 100644
+--- a/arquivo.txt
++++ b/arquivo.txt
+@@ -1,2 +1,3 @@
+ 
+ Oi teste
++Oi teste 2
+
+commit ece8f4e4ad7dcce18c8075e197f7090f19b14703
+Author: Marcos Santana Viana <msvvianna@gmail.com>
+Date:   Wed Dec 23 21:22:39 2026 -0300
+
+    Nova alteração no arquivo.txt
+
+diff --git a/arquivo.txt b/arquivo.txt
+index e69de29..1180a94 100644
+--- a/arquivo.txt
+
+# Voltar um commit anterior
+
+~/aula/repositorio main* ❯ git checkout 5f66d9f4ec467645bf4eaf8dcd149ca5e0e8875b
+
+# Voltar um commit para versao recente
+
+~/aula/repositorio main* ❯ git checkout main
+
+# Remover um commit e mantem status do arquivo
+
+~/aula/repositorio main* ❯ git reset --soft HEAD~1
+
+# Voltar para o ultimo commit atualizado
+~/aula/repositorio main* ❯ git reset --hard 
+```
