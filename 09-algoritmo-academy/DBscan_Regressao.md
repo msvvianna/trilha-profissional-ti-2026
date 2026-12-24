@@ -24,8 +24,8 @@ pip install pandas
 ```
 
 ```console
-~/trilha-profissional-ti-2026/7_IA DBscan Regressão/curso-python main* > echo "print('Hello World!')" > teste.py
-~/trilha-profissional-ti-2026/7_IA DBscan Regressão/curso-python main* > python3 teste.py
+~/trilha-profissional-ti-2026/09-algoritmo-academy/curso-python main* > echo "print('Hello World!')" > teste.py
+~/trilha-profissional-ti-2026/09-algoritmo-academy/curso-python main* > python3 teste.py
 Hello World!
 ```
 
