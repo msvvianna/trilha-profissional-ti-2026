@@ -1,6 +1,6 @@
 # Kubernetes
 
-## 📅 21/12/2026
+## 📅 23/12/2026
 
 ### Aula 1 – Introdução sobre o curso
 
@@ -39,8 +39,6 @@ Com Kubernetes, é possível configurar três réplicas da aplicação. Se um Po
 
 **Resumindo:** Kubernetes é utilizado para automatizar a implantação, o gerenciamento, a escalabilidade e a disponibilidade de aplicações em contêineres, tornando a infraestrutura mais eficiente, resiliente e fácil de administrar.
 
-
-## 📅 22/12/2026
 
 ![Componentes de um cluster Kubernetes](../img/Kubernetes/01.png)
 
@@ -99,6 +97,8 @@ ETCDCTL_API=3 etcdctl snapshot save /backup/etcd-snapshot.db \
 - Cria Load Balancers para Services do tipo `LoadBalancer`, gerencia rotas e verifica se uma VM (Node) ainda existe na nuvem.
 - Em clusters on-premises (bare metal), normalmente não existe — por isso aparece como *optional* na figura.
 
+## 📅 24/12/2026
+
 ### Aula 4 – Arquitetura do Kubernetes: Data Plane
 
 O Data Plane é formado pelos **Nodes** (worker nodes), as máquinas físicas ou virtuais onde os Pods das aplicações rodam. Cada Node possui os componentes abaixo, que se comunicam com o Control Plane através do API Server.
@@ -144,8 +144,6 @@ O Data Plane é formado pelos **Nodes** (worker nodes), as máquinas físicas ou
 | Container runtime        | Cada Node     | Executa os contêineres (containerd, CRI-O)            |
 
 **Para memorizar:** o Control Plane **decide** (API Server recebe, etcd guarda, Scheduler posiciona, Controller Manager corrige) e o Data Plane **executa** (kubelet roda os Pods, kube-proxy cuida da rede).
-
-## 📅 23/12/2026
 
 ### Aula 5 - kind: Criação de um cluster de testes local
 

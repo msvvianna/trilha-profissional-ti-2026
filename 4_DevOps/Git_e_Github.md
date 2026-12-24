@@ -1,6 +1,6 @@
 # Git e Github
 
-## 📅 21/12/2026
+## 📅 23/12/2026
 
 ### Aula 1 – Introdução do Módulo
 
@@ -126,8 +126,6 @@ git branch -d feature-login # Exclui uma branch
 
 **Dica para sua carreira DevOps:** dominar Git é fundamental para trabalhar com pipelines CI/CD, GitOps, Kubernetes, OpenShift e versionamento de arquivos de infraestrutura.
 
-## 📅 22/12/2026
-
 ### Aula 3 – Como instalar o Git na sua máquina
 
 **Windows:** 
@@ -139,6 +137,9 @@ winget install --id Git.Git -e --source winget
 ```bash
 sudo dnf install git -y
 ```
+
+## 📅 24/12/2026
+
 ### Aula 4 – Configuração Inicial e Primeiro Repositório Git
 Configuração inicial:
 
@@ -173,8 +174,6 @@ git init
 cd .git
 ls
 ```
-
-## 📅 23/12/2026
 
 ### Aula 5 – Gerenciamento de Arquivos
 

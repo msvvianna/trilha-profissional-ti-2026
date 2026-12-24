@@ -8,14 +8,14 @@ Ritmo: 2h por dia, 7 dias por semana · Inglês: 30 min por dia.
 
 | Dia | Data | Tema | Status |
 |---|---|---|---|
-| 01 | 21/12/2026 | Ambiente Python, Git, primeiro script e lab com 3 VMs (KVM + cloud-init) | ✅ |
-| 02 | 22/12/2026 | Listas, dicionários, laços e subprocess · preparação dos nós e verificador de pré-requisitos | ✅ |
-| 03 | 23/12/2026 | Revisão do check_prep.py e código de saída · cluster kubeadm v1.37 + Calico (1 CP + 2 workers) | ✅ |
+| 01 | 23/12/2026 | Ambiente Python, Git, primeiro script e lab com 3 VMs (KVM + cloud-init) | ✅ |
+| 02 | 24/12/2026 | Listas, dicionários, laços e subprocess · preparação dos nós e verificador de pré-requisitos | ✅ |
+| 03 | 25/12/2026 | Revisão do check_prep.py e código de saída · cluster kubeadm v1.37 + Calico (1 CP + 2 workers) | ✅ |
 | 04 | — | Funções em Python · Pods, Deployments, YAML, escala e rollback | ⏳ |
 
 ---
 
-## Dia 01 — 21/12/2026
+## Dia 01 — 23/12/2026
 
 ### Parte 1: Ambiente Python + Git
 
@@ -147,7 +147,7 @@ for h in cp1 w1 w2; do ssh marcos@$h hostname; done
 
 ---
 
-## Dia 02 — 22/12/2026
+## Dia 02 — 24/12/2026
 
 ### Parte 1: Listas, dicionários, laços e subprocess
 
@@ -477,7 +477,7 @@ Total de verificações:        24
 
 ---
 
-## Dia 03 — 23/12/2026
+## Dia 03 — 25/12/2026
 
 ### Parte 1: Revisão do `check_prep.py` (Python mais devagar)
 

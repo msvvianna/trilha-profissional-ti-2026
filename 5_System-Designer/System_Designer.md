@@ -1,20 +1,18 @@
 # System Designer
 
-## 📅 21/12/2026
+## 📅 23/12/2026
 
 ### Aula 1 – Introdução ao Curso – Call to Action
 
 ### Aula 2 – Aula Introdutória
 
-## 📅 22/12/2026
+## 📅 24/12/2026
 
 ### Aula 3 – Protocolos de Redes - Introdução a Protocolos
 
 * Padrão de Comunicação
 * Conjunto de regras que define formato e sequência de mensagens
 * Garantem interpretação correta entre sistemas diferentes
-
-## 📅 23/12/2026
 
 ### Aula 4 – Protocolos de Rede - Introdução ao Modelo da Camada OSI (Open Systems Interconnection)
 

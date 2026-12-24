@@ -1,6 +1,6 @@
 # Linux
 
-## 📅 21/12/2026
+## 📅 23/12/2026
 
 ### Aula 1 – Introdução sobre o curso
 
@@ -25,9 +25,9 @@ Sua função é fornecer um ambiente completo e pronto para utilização, facili
 
 ![Imagem 3](../img/Linux/03.png)
 
-## 📅 22/12/2026
-
 ### Aula 3 – CentOS 7
+
+## 📅 24/12/2026
 
 ### Aula 4 – Aviso
 
@@ -62,9 +62,6 @@ Could not retrieve mirrorlist http://mirrorlist.centos.org/?release=7&arch=x86_6
 
 One of the configured repositories failed (Unknown), and yum doesn't have enough cached data to continue. At this point the only safe thing yum can do is fail. There are a few ways to work "fix" this:
 ```
-
-## 📅 23/12/2026
-
 ### Aula 5 – Instalação do CentOS 7
 
 - https://vault.centos.org/7.9.2009/isos/x86_64/

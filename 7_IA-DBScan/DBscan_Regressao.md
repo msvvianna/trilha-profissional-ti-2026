@@ -1,6 +1,6 @@
 # Modelagem Computacional e algoritmos
 
-## 📅 21/12/2026
+## 📅 23/12/2026
 
 ### Aula 0 – Introdução ao curso
 
@@ -29,7 +29,7 @@ pip install pandas
 Hello World!
 ```
 
-## 📅 22/12/2026
+## 📅 24/12/2026
 
 ### Aula 2 – Python Básico: Jupyter Notebook
 
@@ -54,7 +54,7 @@ echo 'print("Hello World!!!")' > main.py
 python main.py
 ```
 
-## 📅 23/12/2026
+## 📅 /12/2026
 
 ### Aula 4 – Python Básico: Tipos basicos de Python
 

@@ -1,6 +1,6 @@
 # AWS na Pratica
 
-## 📅 21/12/2026
+## 📅 23/12/2026
 
 ### Aula 1 – Abertura do treinamento
 
@@ -8,7 +8,7 @@
 
 ![Imagem 1](../img/AWS_na_Pratica/01.png)
 
-## 📅 22/12/2026
+## 📅 24/12/2026
 
 ### Aula 3 – Requisitos Técnicos
 
@@ -18,7 +18,7 @@
 
 ![Imagem 3](../img/AWS_na_Pratica/03.png)
 
-## 📅 23/12/2026
+## 📅 /12/2026
 
 ### Aula 5 – Free tier e criação da conta AWS (modo avançado - Leia a descrição)
 
