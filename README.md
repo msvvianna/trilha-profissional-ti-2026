@@ -1,12 +1,12 @@
-# 🚀 Trilha de Estudos — DevOps, Cloud, Dados & IA
+# 🚀 Trilha de Estudos — AI Engineer & MLOps
 
-> Plano de estudos de **26/12/2026 a 25/12/2027**, com uma trilha principal em fases, uma trilha secundária e inglês diário. Foco em **Platform Engineering, Cloud (AWS), Observabilidade e Dados**, como base para **Inteligência Artificial**.
+> Plano de estudos de **26/12/2026 a 25/12/2027**, com foco em **IA Generativa, MLOps, Kubernetes e Cloud (AWS)**: do desenvolvimento da aplicação de IA até a operação em produção.
 
 ![Status](https://img.shields.io/badge/status-em%20andamento-blue)
 ![Início](https://img.shields.io/badge/in%C3%ADcio-26%2F12%2F2026-green)
 ![Fim](https://img.shields.io/badge/fim-25%2F12%2F2027-orange)
-![Aulas](https://img.shields.io/badge/aulas-2290-purple)
-![Cursos](https://img.shields.io/badge/cursos-21-lightgrey)
+![Aulas](https://img.shields.io/badge/aulas-2217-purple)
+![Cursos](https://img.shields.io/badge/cursos-15-lightgrey)
 
 ---
 
@@ -16,18 +16,19 @@
 - [Rotina](#-rotina)
 - [Cronograma (Gantt)](#-cronograma-gantt)
 - [Trilha principal](#-trilha-principal)
-  - [Fase 1: Base](#fase-1-base)
-  - [Fase 2: Containers](#fase-2-containers)
-  - [Fase 3: Orquestração](#fase-3-orquestração)
-  - [Fase 4: CI/CD](#fase-4-cicd)
-  - [Fase 5: IaC e nuvem](#fase-5-iac-e-nuvem)
-  - [Fase 6: Observabilidade](#fase-6-observabilidade)
-  - [Fase 7: Service Mesh](#fase-7-service-mesh)
+  - [Fase 1: Kubernetes e CKA](#fase-1-kubernetes-e-cka)
+  - [Fase 2: CI e APIs](#fase-2-ci-e-apis)
+  - [Fase 3: IA Generativa](#fase-3-ia-generativa)
+  - [Fase 4: MLflow](#fase-4-mlflow)
+  - [Fase 5: IaC e GitOps](#fase-5-iac-e-gitops)
+  - [Fase 6: Modelos em produção](#fase-6-modelos-em-produção)
+  - [Fase 7: Projeto final](#fase-7-projeto-final)
 - [Trilha secundária](#-trilha-secundária)
 - [Inglês](#-inglês)
 - [Próximos cursos](#-próximos-cursos)
 - [Já concluídos](#-já-concluídos)
 - [Como acompanho o progresso](#-como-acompanho-o-progresso)
+- [Estrutura do repositório](#-estrutura-do-repositório)
 
 ---
 
@@ -35,10 +36,10 @@
 
 | Trilha | Cursos | Aulas | Ritmo | Início | Fim |
 |--------|:------:|------:|:-----:|:------:|:---:|
-| Principal | 17 | 1182 | 6 aulas/dia, seg a sex | 26/12/26 | 21/10/27 |
-| Secundária | 3 | 743 | 3 aulas/dia, seg a sex | 26/12/26 | 08/12/27 |
+| Principal | 9, mais 4 labs | 1097 | 6 aulas/dia, seg a sex | 26/12/26 | 23/12/27 |
+| Secundária | 5 | 755 | 3 aulas/dia, seg a sex | 26/12/26 | 14/12/27 |
 | Inglês | 1 | 365 | 1 aula/dia, todos os dias | 26/12/26 | 25/12/27 |
-| **Total** | **21** | **2290** | **10 aulas/dia** | **26/12/26** | **25/12/27** |
+| **Total** | **15** | **2217** | **10 aulas/dia** | **26/12/26** | **25/12/27** |
 
 ---
 
@@ -54,7 +55,8 @@ São 4h de estudo técnico por dia, com o inglês em horário separado.
 | Trilha secundária: exercícios ou resumo | 30 min |
 | Anotações e commit no repositório | 15 min |
 
-- **Sábado:** lab da semana e aulas atrasadas. O primeiro, 26/12/26, é dia normal de estudo.
+- **Dias de lab:** as 2h30 da trilha principal são só de prática.
+- **Sábado:** projeto da fase e aulas atrasadas. O primeiro, 26/12/26, é dia normal de estudo.
 - **Domingo:** só inglês.
 
 ---
@@ -63,142 +65,145 @@ São 4h de estudo técnico por dia, com o inglês em horário separado.
 
 ```mermaid
 gantt
-    title Trilha de Estudos 2026–2027
+    title AI Engineer e MLOps 2026–2027
     dateFormat YYYY-MM-DD
     axisFormat %b/%y
     inclusiveEndDates
 
-    section 1. Base
-    Git e GitHub                    :2026-12-26, 2026-12-30
-    Linux (Udemy)                   :2026-12-31, 2027-02-11
+    section 1. Kubernetes e CKA
+    Git e GitHub :2026-12-26, 2026-12-30
+    Kubernetes (Miller) :2026-12-31, 2027-02-03
+    LinuxTips CKA, CKAD e CKS :2027-02-04, 2027-02-25
+    Lab simulados e prova CKA :2027-02-26, 2027-03-11
 
-    section 2. Containers
-    Docker / Podman                 :2027-02-12, 2027-03-18
+    section 2. CI e APIs
+    GitHub e GitHub Actions :2027-03-12, 2027-04-01
+    Python FastAPI :2027-04-02, 2027-05-03
 
-    section 3. Orquestração
-    Kubernetes (Miller)             :2027-03-19, 2027-04-22
-    LinuxTips CKA/CKAD/CKS          :2027-04-23, 2027-05-13
+    section 3. IA Generativa
+    Formação Engenheiro de IA Generativa :2027-05-04, 2027-08-13
 
-    section 4. CI/CD
-    GitHub Actions                  :2027-05-14, 2027-06-03
-    Jenkins (Udemy)                 :2027-06-04, 2027-06-23
-    GitOps com ArgoCD               :2027-06-24, 2027-07-08
+    section 4. MLflow
+    Lab MLflow :2027-08-16, 2027-09-10
 
-    section 5. IaC e nuvem
-    Terraform                       :2027-07-09, 2027-07-28
-    Ansible                         :2027-07-29, 2027-09-01
+    section 5. IaC e GitOps
+    Terraform :2027-09-13, 2027-09-30
+    GitOps com ArgoCD (LinuxTips) :2027-10-01, 2027-10-13
 
-    section 6. Observabilidade
-    Prometheus (métricas)           :2027-09-02, 2027-09-03
-    Prometheus e Grafana            :2027-09-06, 2027-09-20
-    Grafana Loki                    :2027-09-21, 2027-09-21
-    Jaeger                          :2027-09-22, 2027-09-23
-    OpenTelemetry                   :2027-09-24, 2027-09-30
-    Elastic Stack                   :2027-10-01, 2027-10-14
+    section 6. Modelos em produção
+    Lab KServe :2027-10-14, 2027-11-03
+    Prometheus e Grafana (LinuxTips) :2027-11-04, 2027-11-18
 
-    section 7. Service Mesh
-    Service Mesh e Istio            :2027-10-15, 2027-10-21
+    section 7. Projeto final
+    Lab projeto final :2027-11-19, 2027-12-23
 
     section Secundária
-    System Design, parte 1          :2026-12-26, 2027-01-26
-    Algoritmo Academy               :2027-01-27, 2027-05-18
-    AWS na Prática (Udemy)          :2027-05-19, 2027-09-09
-    System Design, parte 2          :2027-09-10, 2027-12-08
+    Algoritmo Academy :2026-12-26, 2027-04-15
+    Machine Learning com Python :2027-04-16, 2027-06-22
+    Otimização de Hiperparâmetros com Python :2027-06-23, 2027-07-20
+    AWS na Prática (Udemy) :2027-07-21, 2027-11-11
+    System Design, parte 1 (Day 01 a 08) :2027-11-12, 2027-12-14
 
     section Inglês
-    Curso de Inglês (Claude)        :2026-12-26, 2027-12-25
+    Curso de Inglês com Claude (conversação) :2026-12-26, 2027-12-25
 ```
 
 ---
 
 ## 🧭 Trilha principal
 
-**Ritmo:** 6 aulas/dia · **Total:** 1182 aulas
+**Ritmo:** 6 aulas/dia · **Total:** 1097 aulas e 70 dias de lab
 
-Um bloco por vez. Cada fase termina com uma entrega prática, e as entregas evoluem o mesmo projeto.
+Um bloco por vez. Cada fase termina com uma entrega prática.
 
-### Fase 1: Base
+### Fase 1: Kubernetes e CKA
 
-**Entrega:** servidor Linux configurado por script, versionado no Git.
+**Entrega:** cluster montado do zero e prova CKA feita.
 
-| Status | Curso | Aulas | Início | Fim |
-|:------:|-------|------:|:------:|:---:|
-| ⬜ | Git e GitHub | 20 | 26/12/26 | 30/12/26 |
-| ⬜ | Linux (Udemy) | 171 | 31/12/26 | 11/02/27 |
+| Status | Curso | Aulas | Início | Fim | Pasta |
+|:------:|-------|------:|:------:|:---:|-------|
+| ⬜ | Git e GitHub | 20 | 26/12/26 | 30/12/26 | [`01-base`](01-base/) |
+| ⬜ | Kubernetes (Miller) | 147 | 31/12/26 | 03/02/27 | [`03-orquestracao`](03-orquestracao/) |
+| ⬜ | LinuxTips: CKA, CKAD e CKS | 80 | 04/02/27 | 25/02/27 | [`03-orquestracao`](03-orquestracao/) |
+| ⬜ | Lab: simulados e prova CKA | 10 dias | 26/02/27 | 11/03/27 | [`03-orquestracao`](03-orquestracao/) |
 
-### Fase 2: Containers
+### Fase 2: CI e APIs
 
-**Entrega:** aplicação com várias imagens rodando em Compose.
+**Entrega:** API em FastAPI com testes e build automáticos no GitHub Actions.
 
-| Status | Curso | Aulas | Início | Fim |
-|:------:|-------|------:|:------:|:---:|
-| ⬜ | Docker / Podman | 122 | 12/02/27 | 18/03/27 |
+| Status | Curso | Aulas | Início | Fim | Pasta |
+|:------:|-------|------:|:------:|:---:|-------|
+| ⬜ | GitHub e GitHub Actions | 85 | 12/03/27 | 01/04/27 | [`04-ci-cd`](04-ci-cd/) |
+| ⬜ | Python FastAPI | 132 | 02/04/27 | 03/05/27 | [`12-fastapi`](12-fastapi/) |
 
-### Fase 3: Orquestração
+### Fase 3: IA Generativa
 
-**Entrega:** a mesma aplicação no cluster, com Ingress e volume.
+**Entrega:** aplicação com RAG servida pela API.
 
-| Status | Curso | Aulas | Início | Fim |
-|:------:|-------|------:|:------:|:---:|
-| ⬜ | Kubernetes (Miller) | 147 | 19/03/27 | 22/04/27 |
-| ⬜ | LinuxTips — CKA / CKAD / CKS | 80 | 23/04/27 | 13/05/27 |
+| Status | Curso | Aulas | Início | Fim | Pasta |
+|:------:|-------|------:|:------:|:---:|-------|
+| ⬜ | Formação Engenheiro de IA Generativa | 439 | 04/05/27 | 13/08/27 | [`21-engenharia-ia`](21-engenharia-ia/) |
 
-### Fase 4: CI/CD
+### Fase 4: MLflow
 
-**Entrega:** deploy automático com GitHub Actions e ArgoCD.
+**Entrega:** modelo treinado, versionado e registrado.
 
-| Status | Curso | Aulas | Início | Fim |
-|:------:|-------|------:|:------:|:---:|
-| ⬜ | GitHub e GitHub Actions | 85 | 14/05/27 | 03/06/27 |
-| ⬜ | Jenkins (Udemy) | 80 | 04/06/27 | 23/06/27 |
-| ⬜ | GitOps com ArgoCD (LinuxTips) | 51 | 24/06/27 | 08/07/27 |
+| Status | Curso | Aulas | Início | Fim | Pasta |
+|:------:|-------|------:|:------:|:---:|-------|
+| ⬜ | Lab: MLflow | 20 dias | 16/08/27 | 10/09/27 | [`14-mlops`](14-mlops/) |
 
-### Fase 5: IaC e nuvem
+### Fase 5: IaC e GitOps
 
-**Entrega:** ambiente criado na AWS com Terraform.
+**Entrega:** ambiente criado com Terraform e deploy pelo ArgoCD.
 
-| Status | Curso | Aulas | Início | Fim |
-|:------:|-------|------:|:------:|:---:|
-| ⬜ | Terraform | 80 | 09/07/27 | 28/07/27 |
-| ⬜ | Ansible | 149 | 29/07/27 | 01/09/27 |
+| Status | Curso | Aulas | Início | Fim | Pasta |
+|:------:|-------|------:|:------:|:---:|-------|
+| ⬜ | Terraform | 80 | 13/09/27 | 30/09/27 | [`05-iac`](05-iac/) |
+| ⬜ | GitOps com ArgoCD (LinuxTips) | 51 | 01/10/27 | 13/10/27 | [`04-ci-cd`](04-ci-cd/) |
 
-### Fase 6: Observabilidade
+### Fase 6: Modelos em produção
 
-**Entrega:** métricas, logs e traces da aplicação.
+**Entrega:** modelo servido no KServe, com métricas no Grafana.
 
-| Status | Curso | Aulas | Início | Fim |
-|:------:|-------|------:|:------:|:---:|
-| ⬜ | Métricas e monitoramento com Prometheus | 10 | 02/09/27 | 03/09/27 |
-| ⬜ | Prometheus e Grafana (LinuxTips) | 63 | 06/09/27 | 20/09/27 |
-| ⬜ | Registros com Grafana Loki | 5 | 21/09/27 | 21/09/27 |
-| ⬜ | Rastreamento com Jaeger | 7 | 22/09/27 | 23/09/27 |
-| ⬜ | OpenTelemetry | 27 | 24/09/27 | 30/09/27 |
-| ⬜ | Observabilidade com Elastic Stack | 55 | 01/10/27 | 14/10/27 |
+| Status | Curso | Aulas | Início | Fim | Pasta |
+|:------:|-------|------:|:------:|:---:|-------|
+| ⬜ | Lab: KServe | 15 dias | 14/10/27 | 03/11/27 | [`14-mlops`](14-mlops/) |
+| ⬜ | Prometheus e Grafana (LinuxTips) | 63 | 04/11/27 | 18/11/27 | [`06-observabilidade`](06-observabilidade/) |
 
-### Fase 7: Service Mesh
+### Fase 7: Projeto final
 
-**Entrega:** tráfego entre os serviços controlado pelo Istio.
+**Entrega:** aplicação de IA completa no Kubernetes, com deploy automático e monitoramento.
 
-| Status | Curso | Aulas | Início | Fim |
-|:------:|-------|------:|:------:|:---:|
-| ⬜ | Service Mesh e Istio (LinuxTips) | 30 | 15/10/27 | 21/10/27 |
+| Status | Curso | Aulas | Início | Fim | Pasta |
+|:------:|-------|------:|:------:|:---:|-------|
+| ⬜ | Lab: projeto final | 25 dias | 19/11/27 | 23/12/27 | [`15-projeto-final`](15-projeto-final/) |
 
 ---
 
 ## 🧩 Trilha secundária
 
-**Ritmo:** 3 aulas/dia · **Total:** 743 aulas
+**Ritmo:** 3 aulas/dia · **Total:** 755 aulas
 
-**Entregas:** notebook de regressão e DBSCAN, aplicação publicada na AWS e desenho de sistema documentado.
+**Entregas:** notebooks de ML, aplicação publicada na AWS e desenho de sistema documentado.
 
-| Status | Curso | Aulas | Início | Fim |
-|:------:|-------|------:|:------:|:---:|
-| ⬜ | System Design, parte 1 (Day 01 a 08): redes, storage, bancos de dados, cache, load balancers e API gateways | 69* | 26/12/26 | 26/01/27 |
-| ⬜ | Algoritmo Academy — DBSCAN e Regressão | 240 | 27/01/27 | 18/05/27 |
-| ⬜ | AWS na Prática (Udemy) | 245 | 19/05/27 | 09/09/27 |
-| ⬜ | System Design, parte 2 (Day 09 a 29): mensageria, Saga, CQRS, resiliência, capacity planning e disaster recovery | 189* | 10/09/27 | 08/12/27 |
+| Status | Curso | Aulas | Início | Fim | Pasta |
+|:------:|-------|------:|:------:|:---:|-------|
+| ⬜ | Algoritmo Academy | 240 | 26/12/26 | 15/04/27 | [`09-algoritmo-academy`](09-algoritmo-academy/) |
+| ⬜ | Machine Learning com Python | 143 | 16/04/27 | 22/06/27 | [`13-machine-learning`](13-machine-learning/) |
+| ⬜ | Otimização de Hiperparâmetros com Python | 58 | 23/06/27 | 20/07/27 | [`13-machine-learning`](13-machine-learning/) |
+| ⬜ | AWS na Prática (Udemy) | 245 | 21/07/27 | 11/11/27 | [`10-aws`](10-aws/) |
+| ⬜ | System Design, parte 1 (Day 01 a 08)* | 69 | 12/11/27 | 14/12/27 | [`08-system-design`](08-system-design/) |
 
-\* Divisão estimada. O curso completo de System Design tem 258 aulas.
+\* Quantidade de aulas estimada. O curso completo de System Design tem 258 aulas.
+
+**Ordem dos módulos do Algoritmo Academy**
+
+| Bloco | Módulos | Aulas | Até |
+|-------|---------|------:|:---:|
+| Python | Python Básico, POO, NumPy, Pandas, Seaborn, Client-Server, FastAPI e Scikit-learn | 74 | 28/01/27 |
+| Matemática | Básica, Estatística Descritiva, Probabilidade, Álgebra Linear, Cálculo e Otimização | 45 | 18/02/27 |
+| Machine Learning | Conceitos Iniciais, Regressão Linear, Regressão Logística, PCA, Cluster, K-Means e DBSCAN | 92 | 02/04/27 |
+| Complementares | GMM, Manifold, Grafos, Heurística, Modelagem Matemática e Docker | 29 | 15/04/27 |
 
 ---
 
@@ -206,32 +211,26 @@ Um bloco por vez. Cada fase termina com uma entrega prática, e as entregas evol
 
 **Ritmo:** 1 aula/dia, todos os dias · **Total:** 365 aulas
 
-| Status | Curso | Aulas | Início | Fim |
-|:------:|-------|------:|:------:|:---:|
-| ⬜ | Curso de Inglês com Claude (conversação) | 365 | 26/12/26 | 25/12/27 |
+| Status | Curso | Aulas | Início | Fim | Pasta |
+|:------:|-------|------:|:------:|:---:|-------|
+| ⬜ | Curso de Inglês com Claude (conversação) | 365 | 26/12/26 | 25/12/27 | [`11-ingles`](11-ingles/) |
 
 ---
 
 ## 🔜 Próximos cursos
 
-Ainda sem data, para depois do plano atual: 14 cursos, 1908 aulas.
+Ainda sem data, nesta ordem de prioridade:
 
 | Área | Curso | Aulas |
 |------|-------|------:|
+| Observabilidade | OpenTelemetry | 27 |
+| Arquitetura | System Design, parte 2 (Day 09 a 29)* | 189 |
 | AWS | AWS Certified Solutions Architect – Associate (Adrian Cantrill) | 341 |
 | AWS | Descomplicando o EKS | 282 |
-| Dados e Python | Python para Análise de Dados | 63 |
-| Dados e Python | Python FastAPI | 132 |
-| IA Generativa | Formação Engenheiro de IA Generativa | 439 |
-| Matemática e ML | Cálculo Diferencial e Integral para ML — Modelagem Matemática com Python | 77 |
-| Matemática e ML | Álgebra Linear com Python para ML e Modelagem | 54 |
-| Matemática e ML | Estatística para Análise de Dados com Python | 68 |
-| Matemática e ML | Estatística: Análises de Regressões com Python | 67 |
-| Matemática e ML | Séries Temporais com Python | 64 |
-| Matemática e ML | Redes Neurais Artificiais com Python | 52 |
-| Matemática e ML | Machine Learning: Otimização de Hiperparâmetros com Python | 58 |
-| Matemática e ML | Machine Learning com Python | 143 |
-| Matemática e ML | Séries Temporais com Redes Neurais Artificiais em Python | 68 |
+| Plataforma | Service Mesh e Istio (LinuxTips) | 30 |
+| Observabilidade | Grafana Loki | 5 |
+| Observabilidade | Jaeger | 7 |
+| Machine Learning | Redes Neurais Artificiais com Python | 52 |
 
 ---
 
@@ -253,25 +252,34 @@ Ainda sem data, para depois do plano atual: 14 cursos, 1908 aulas.
 | ✅ | Concluído |
 | ⏸️ | Pausado |
 
-Cada curso ganha anotações, labs e projetos práticos neste repositório. As pastas de 01 a 07 seguem as fases da trilha principal, de 08 a 11 ficam a trilha secundária e o inglês, a partir de 20 ficam os próximos estudos e a partir de 90 o que já foi concluído:
+---
+
+## 📁 Estrutura do repositório
+
+As pastas são organizadas por tema. O número não indica a fase: a pasta de cada curso está nas tabelas acima.
 
 ```text
 .
 ├── 01-base/                # Git e Linux
-├── 02-containers/          # Docker e Podman
-├── 03-orquestracao/        # Kubernetes, CKA, CKAD e CKS
-├── 04-ci-cd/               # GitHub Actions, Jenkins e ArgoCD
-├── 05-iac/                 # Terraform e Ansible
-├── 06-observabilidade/     # Prometheus, Grafana, Loki, Jaeger, OpenTelemetry e Elastic
-├── 07-service-mesh/        # Istio
+├── 02-containers/          # Docker e Podman (consulta)
+├── 03-orquestracao/        # Kubernetes e CKA
+├── 04-ci-cd/               # GitHub Actions e ArgoCD
+├── 05-iac/                 # Terraform
+├── 06-observabilidade/     # Prometheus e Grafana
+├── 07-service-mesh/        # Istio (próximos cursos)
 ├── 08-system-design/
-├── 09-algoritmo-academy/   # DBSCAN e regressão
+├── 09-algoritmo-academy/   # Python, matemática e ML
 ├── 10-aws/
 ├── 11-ingles/
-├── 21-engenharia-ia/
+├── 12-fastapi/
+├── 13-machine-learning/    # ML com Python e hiperparâmetros
+├── 14-mlops/               # Labs de MLflow e KServe
+├── 15-projeto-final/
+├── 21-engenharia-ia/       # Formação Engenheiro de IA Generativa
 ├── 22-trilha-ia/
 ├── 90-sql/                 # Concluído
 ├── 91-redes/               # Concluído
+├── docs/                   # Planilha do plano de estudos
 ├── img/
 └── README.md
 ```
