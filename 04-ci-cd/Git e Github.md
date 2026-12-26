@@ -1,6 +1,6 @@
 # Git e Github
 
-## 📅 23/12/2026
+## 📅 26/12/2026
 
 ### Aula 1 – Introdução do Módulo
 
@@ -138,8 +138,6 @@ winget install --id Git.Git -e --source winget
 sudo dnf install git -y
 ```
 
-## 📅 24/12/2026
-
 ### Aula 4 – Configuração Inicial e Primeiro Repositório Git
 Configuração inicial:
 
@@ -187,119 +185,156 @@ git commit -m "Adicionado arquivo txt"
 
 ### Aula 6 – Gerenciamento de Commits
 
+# Comandos Git: aula prática
+
+Comandos usados na aula, em ordem lógica de execução, com uma breve explicação de cada um.
+
+## 1. Preparando o ambiente
+
 ```bash
-# Criar e acessar diretorio
-~ ❯ mkdir -p aula/repositorio
-
-~ ❯ cd aula/repositorio 
-
-# Iniciar o git
-~/aula/repositorio ❯ git init  
-Initialized empty Git repository in /home/marcos/aula/repositorio/.git/
-
-# Criar arquivo
-~/aula/repositorio main ❯ touch arquivo.txt
-
-# Adicionar arquivo
-~/aula/repositorio main* ❯ git add .
-
-# Commitar 
-~/aula/repositorio main* ❯ git commit -m "Criado arquivo.txt"            
-[main (root-commit) fb4b20f] Criado arquivo.txt
- 1 file changed, 0 insertions(+), 0 deletions(-)
- create mode 100644 arquivo.txt
-
-# Verificar status
-~/aula/repositorio main ❯ git status                        
-On branch main
-nothing to commit, working tree clean
-
-~/aula/repositorio main* ❯ echo "Oi teste" >> arquivo.txt 
-
-~/aula/repositorio main* ❯ ls     
-arquivo.txt
-
-~/aula/repositorio main* ❯ git status
-On branch main
-Changes not staged for commit:
-  (use "git add <file>..." to update what will be committed)
-  (use "git restore <file>..." to discard changes in working directory)
-	modified:   arquivo.txt
-
-no changes added to commit (use "git add" and/or "git commit -a")
-
-~/aula/repositorio main* ❯ git add . 
-
-~/aula/repositorio main* ❯ git commit -m "Nova alteração no arquivo.txt"
-[main ece8f4e] Nova alteração no arquivo.txt
- 1 file changed, 2 insertions(+)
-
-# adicionar ja comitando
-~/aula/repositorio main ❯ echo "Oi teste 2" >> arquivo.txt
-
-~/aula/repositorio main* ❯ git commit -a -m "Nova alteração no arquivo.txt"
-[main 5f66d9f] Nova alteração no arquivo.txt
- 1 file changed, 1 insertion(+)
-
-# Verificar log
-~/aula/repositorio main* ❯ git log
-commit 5f66d9f4ec467645bf4eaf8dcd149ca5e0e8875b (HEAD -> main)
-Author: Marcos Santana Viana <msvvianna@gmail.com>
-Date:   Wed Dec 23 21:24:32 2026 -0300
-
-    Nova alteração no arquivo.txt
-
-commit ece8f4e4ad7dcce18c8075e197f7090f19b14703
-Author: Marcos Santana Viana <msvvianna@gmail.com>
-Date:   Wed Dec 23 21:22:39 2026 -0300
-
-    Nova alteração no arquivo.txt
-
-commit fb4b20f7d1b339f3820f4f22483b3b8a4993d397
-Author: Marcos Santana Viana <msvvianna@gmail.com>
-Date:   Wed Dec 23 21:19:30 2026 -0300
-
-    Criado arquivo.txt
-
-# Pegar o log de um determinado arquivo
-~/aula/repositorio main* ❯ git log -p arquivo.txt
-commit 5f66d9f4ec467645bf4eaf8dcd149ca5e0e8875b (HEAD -> main)
-Author: Marcos Santana Viana <msvvianna@gmail.com>
-Date:   Wed Dec 23 21:24:32 2026 -0300
-
-    Nova alteração no arquivo.txt
-
-diff --git a/arquivo.txt b/arquivo.txt
-index 1180a94..767abf9 100644
---- a/arquivo.txt
-+++ b/arquivo.txt
-@@ -1,2 +1,3 @@
- 
- Oi teste
-+Oi teste 2
-
-commit ece8f4e4ad7dcce18c8075e197f7090f19b14703
-Author: Marcos Santana Viana <msvvianna@gmail.com>
-Date:   Wed Dec 23 21:22:39 2026 -0300
-
-    Nova alteração no arquivo.txt
-
-diff --git a/arquivo.txt b/arquivo.txt
-index e69de29..1180a94 100644
---- a/arquivo.txt
-
-# Voltar um commit anterior
-
-~/aula/repositorio main* ❯ git checkout 5f66d9f4ec467645bf4eaf8dcd149ca5e0e8875b
-
-# Voltar um commit para versao recente
-
-~/aula/repositorio main* ❯ git checkout main
-
-# Remover um commit e mantem status do arquivo
-
-~/aula/repositorio main* ❯ git reset --soft HEAD~1
-
-# Voltar para o ultimo commit atualizado
-~/aula/repositorio main* ❯ git reset --hard 
+mkdir -p aula/repositorio
 ```
+Cria a pasta `repositorio` dentro de `aula`. O `-p` cria também as pastas intermediárias que não existirem.
+
+```bash
+cd aula/repositorio
+```
+Entra na pasta criada.
+
+```bash
+touch arquivo.txt
+```
+Cria um arquivo vazio (se ele já existir, apenas atualiza a data de modificação).
+
+> **Atenção:** na aula, o `touch` foi executado antes do `git init`. A ordem não importa: o Git só passa a controlar o arquivo depois do `git add`.
+
+## 2. Criando o repositório e o primeiro commit
+
+```bash
+git init
+```
+Transforma a pasta atual em um repositório Git, criando a subpasta oculta `.git`, onde fica todo o histórico.
+
+```bash
+git add .
+```
+Adiciona à *staging area* (área de preparação) as alterações da pasta atual e das subpastas, incluindo arquivos novos.
+
+```bash
+git commit -m "Adicionado arquivo.txt"
+```
+Grava no histórico o que está na staging area. O `-m` informa a mensagem do commit.
+
+```bash
+git status
+```
+Mostra a branch atual e a situação dos arquivos: modificados, preparados para commit ou não rastreados. A mensagem `nothing to commit, working tree clean` indica que não há nada pendente.
+
+## 3. Alterando o arquivo
+
+```bash
+echo "Oi teste 2" >> arquivo.txt
+```
+Acrescenta o texto ao final do arquivo. Com `>>` o conteúdo é mantido; com um único `>` ele seria sobrescrito.
+
+```bash
+ls
+```
+Lista os arquivos da pasta.
+
+```bash
+git status
+```
+Agora mostra `arquivo.txt` como `modified`, em *Changes not staged for commit*: foi alterado, mas ainda não passou pelo `git add`.
+
+```bash
+git add .
+git commit -m "Nova alteração no arquivo.txt"
+```
+Prepara a alteração e a grava em um novo commit.
+
+## 4. Commit rápido
+
+```bash
+echo "Novo teste" >> arquivo.txt
+git commit -a -m "Commit rapido para o rquivo.txt"
+```
+O `-a` prepara automaticamente os arquivos modificados ou removidos, dispensando o `git add`. Só vale para arquivos **já rastreados**: arquivos novos ainda precisam do `git add`.
+
+## 5. Editando e removendo uma linha
+
+```bash
+vim arquivo.txt
+```
+Abre o arquivo no editor Vim. Na aula, o texto `Oi teste 2` foi apagado, deixando uma linha em branco no lugar.
+
+```bash
+git commit -a -m "Removendo uma linha do arquivo.txt"
+```
+Grava essa edição em um novo commit (`8d6d65f`).
+
+## 6. Consultando o histórico
+
+```bash
+git log -p arquivo.txt
+```
+Lista os commits que alteraram o arquivo, do mais recente para o mais antigo. O `-p` exibe também o que mudou em cada um: `+` é linha adicionada e `-` é linha removida. Para sair, pressione `q`.
+
+## 7. Visitando um commit antigo
+
+```bash
+git checkout e631eeda572a8715a53b627de495851f1e4773d8
+```
+Coloca os arquivos no estado daquele commit. O Git entra em *detached HEAD*, ou seja, fora de qualquer branch: ideal para consultar. Os primeiros caracteres do hash já bastam (`git checkout e631eed`).
+
+```bash
+cat arquivo.txt
+```
+Exibe o conteúdo do arquivo, aqui na versão antiga, com as duas linhas.
+
+```bash
+git checkout main
+```
+Volta para a branch `main`, no commit mais recente. Equivalente moderno: `git switch main`.
+
+## 8. Desfazendo commits
+
+```bash
+git reset --soft HEAD~1
+```
+Desfaz o último commit, mas **mantém as alterações** na staging area, prontas para um novo commit. `HEAD~1` significa "um commit antes do atual".
+
+```bash
+git status
+```
+Confirma que a alteração continua lá, em *Changes to be committed*.
+
+```bash
+git reset --hard
+```
+**Descarta** as alterações não commitadas dos arquivos rastreados e volta ao último commit. Sem informar um commit, usa o `HEAD` atual, que na aula já era o `e631eed`. Por isso o `cat` final mostrou de novo as duas linhas.
+
+> **Cuidado:** o que nunca foi commitado e é descartado com `--hard` normalmente não pode ser recuperado. Já um commit desfeito, como o `8d6d65f`, ainda pode ser localizado por um tempo com `git reflog`.
+
+### Tipos de reset
+
+| Comando | Desfaz o commit | Staging area | Arquivos |
+|---|---|---|---|
+| `git reset --soft HEAD~1` | Sim | Mantém | Mantém |
+| `git reset HEAD~1` (padrão, `--mixed`) | Sim | Limpa | Mantém |
+| `git reset --hard HEAD~1` | Sim | Limpa | **Descarta as alterações** |
+
+## Resumo rápido
+
+| Comando | O que faz |
+|---|---|
+| `git init` | Cria o repositório |
+| `git status` | Mostra a situação dos arquivos |
+| `git add .` | Prepara as alterações para o commit |
+| `git commit -m "msg"` | Grava as alterações preparadas |
+| `git commit -a -m "msg"` | Prepara e grava arquivos já rastreados |
+| `git log -p <arquivo>` | Mostra o histórico com as diferenças |
+| `git checkout <hash>` | Visita um commit antigo |
+| `git checkout main` | Volta para a branch `main` |
+| `git reset --soft HEAD~1` | Desfaz o último commit e mantém as alterações |
+| `git reset --hard` | Descarta alterações não commitadas |

@@ -1,6 +1,6 @@
 # Modelagem Computacional e algoritmos
 
-## 📅 23/12/2026
+## 📅 26/12/2026
 
 ### Aula 0 – Introdução ao curso
 
@@ -13,7 +13,6 @@
 pyenv install 3.10.10
 pyenv shell 3.10.10
 ```
-
 Exemplo:
 
 ```bash
@@ -28,8 +27,6 @@ pip install pandas
 ~/trilha-profissional-ti-2026/09-algoritmo-academy/curso-python main* > python3 teste.py
 Hello World!
 ```
-
-## 📅 24/12/2026
 
 ### Aula 2 – Python Básico: Jupyter Notebook
 
@@ -46,6 +43,8 @@ jupyter notebook # Para abrir no browser
 - Markdown
 - code
 
+## 📅 /12/2026
+
 ### Aula 3 – Python Básico: Rodando o codigo
 
 ```bash
@@ -54,10 +53,7 @@ echo 'print("Hello World!!!")' > main.py
 python main.py
 ```
 
-## 📅 /12/2026
-
 ### Aula 4 – Python Básico: Tipos basicos de Python
-
 
 **Tipos escalares e primitivos:**
 
@@ -70,7 +66,6 @@ python main.py
 **• bytes e bytearray:** sequências de bytes para dados binários (bytes é imutável; bytearray é mutável).
 
 ### Aula 5 – Python Básico: Lists, Tuples, dicts, sets ....
-
 
 **Coleções básicas (muito usadas junto aos tipos primitivos)**
 

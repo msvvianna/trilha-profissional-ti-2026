@@ -1,12 +1,12 @@
 # System Designer
 
-## 📅 23/12/2026
+## 📅 26/12/2026
 
 ### Aula 1 – Introdução ao Curso – Call to Action
 
-### Aula 2 – Aula Introdutória
+## 📅 /12/2026
 
-## 📅 24/12/2026
+### Aula 2 – Aula Introdutória
 
 ### Aula 3 – Protocolos de Redes - Introdução a Protocolos
 

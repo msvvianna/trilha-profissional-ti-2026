@@ -1,8 +1,10 @@
 # Linux
 
-## 📅 23/12/2026
+## 📅 26/12/2026
 
 ### Aula 1 – Introdução sobre o curso
+
+## 📅 /12/2026
 
 ### Aula 2 – O que são distribuições?
 
@@ -26,8 +28,6 @@ Sua função é fornecer um ambiente completo e pronto para utilização, facili
 ![Imagem 3](../img/Linux/03.png)
 
 ### Aula 3 – CentOS 7
-
-## 📅 24/12/2026
 
 ### Aula 4 – Aviso
 
@@ -75,9 +75,6 @@ sed -i 's/mirror.centos.org/vault.centos.org/g' /etc/yum.repos.d/*
 sed -i 's/^#.*baseurl=http/baseurl=http/g' /etc/yum.repos.d/*
 sed -i 's/^mirrorlist=http/#mirrorlist=http/g' /etc/yum.repos.d/*.repo
 ```
-
-## 📅 /12/2026
-
 ### Aula 7 – Instalação do Rocky Linux
 
 - https://rockylinux.org/pt-BR/download

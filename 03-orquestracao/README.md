@@ -1,6 +1,6 @@
 # Kubernetes
 
-## 📅 23/12/2026
+## 📅 /12/2026
 
 ### Aula 1 – Introdução sobre o curso
 
